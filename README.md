@@ -1,5 +1,7 @@
 <img src="woman-with-a-parasol.jpg"  alt="Woman with a Parasol - Madame Monet and Her Son, Claude Monet 1875" width="100%" >
 
+---
+
 # Prompt I
 
 This is an excerpt from my Go backend [Schatzhauser](https://github.com/aabbtree77/schatzhauser) with graceful shutdown: 
@@ -863,6 +865,8 @@ And that's not a small qualification, but given that Lua-style coroutines are ac
 
 One thing I'd particularly investigate next is **D + Vibe's cooperative tasks versus D's `std.concurrency` with `FiberScheduler`**. That comparison gets closer to your actual architectural preferences than comparing D and Go's syntax or benchmark results.
 
+---
+
 # Prompt II
 
 1. How to do per‑request deadline propagation, to	cancel downstream work when request dies? 
@@ -1688,3 +1692,15 @@ D is more expressive, and Vibe offers a pleasant coroutine experience, but the p
 One final observation: I wouldn't try to recreate Go's `context.Context` in its entirety. I'd implement a small `RequestScope` containing an absolute deadline, cancellation reason and child-task group. That solves most of the practical problems without importing Go's entire cancellation philosophy into D.
 
 For your intended kind of programming, that's probably the sweet spot.
+
+---
+
+# Prompt III
+
+I will not ask you to code a concurrent system in Haskell, I am not a cruel man.
+
+# ChatGPT Response III
+
+😂 Much appreciated. I was already preparing a `ReaderT Env (ExceptT Error (ResourceT IO))` with structured cancellation, STM channels, and a PhD thesis on why nothing happens until you execute the program.
+
+Let's keep the web server boring. Life is complicated enough.
