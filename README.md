@@ -115,7 +115,7 @@ func main() {
 
 Rewrite this in D with vibe.d, I want to see how close we can get to Go maturity and if we get the same preemptive stackful coroutine experience in D. Push it to the limit with proper cancellation and timeouts to see what D is capable of, where the friction points are. 
 
-I am considering D as a faster and more expressive alternative to Go with fewer warts and somewhat matching Go concurrency, how viable is that goal and assessment of D, can D be a better Go if we ignore tiny ecosystem issues. I mostly appreciate goroutines, but Lua coroutine model is fine too. Looking mostly for fun and productivity.
+I am considering D as alternative to Go with fewer warts and somewhat matching Go concurrency, how viable is that goal and assessment of D, can D be a better Go if we ignore tiny D's ecosystem. I mostly appreciate goroutines, but Lua coroutine model is fine too. Looking mostly for fun and productivity.
 
 ---
 
@@ -877,7 +877,7 @@ One thing I'd particularly investigate next is **D + Vibe's cooperative tasks ve
 
 4. At the web app coder/user level where would I need core.thread.Fiber with yield() if this is already abstracted away by vibe-core (Task)? 
 
-5. Does the need to write your often scheduler arise often or ever? Is raw core.thread.Fiber mostly for very low level custom runtimes? 
+5. Does the need to write your own scheduler arise often? Is raw core.thread.Fiber mostly for custom runtimes? 
 
 6. std.parallelism is for CPU bound parallelism with OS threads and std.concurrency is for actor style messaging/channels between OS threads? Is this largely avoidable or concurrency gets mixed with parallelism in D in intricate ways, any footguns at the ordinary web app level? Confused with vibe.d event-loop tasks, worker tasks and possibly ordinary D threads. How compatible is D stdlib with vibe.d? Why is vibe.d not in stdlib? 
 
